@@ -14,3 +14,9 @@ test("should be able to correctly validate the commit message", () => {
     expect(isValidCommitMessage("🚧 something: should not work")).toBe(false);
     expect(isValidCommitMessage("chorz: 123")).toBe(false);
 });
+
+test("should preserve digits in commit type, so types like 'i18n' can be validated correctly", () => {
+    expect(isValidCommitMessage("i18n(pt): translate to portuguese", ["i18n"])).toBe(true);
+    expect(isValidCommitMessage("i18n: translate to portuguese", ["i18n"])).toBe(true);
+    expect(isValidCommitMessage("i18n(pt): translate to portuguese")).toBe(false);
+});
