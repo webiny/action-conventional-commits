@@ -12,15 +12,10 @@ const DEFAULT_COMMIT_TYPES = [
     "revert",
     "merge",
     "wip",
-    "improvement"
+    "improvement",
 ];
 
-const EXCEPTIONS = [
-    "Merge ",
-    "Revert ",
-    "Reapply ",
-    "Initial plan"
-];
+const EXCEPTIONS = ["Merge ", "Revert ", "Reapply ", "Initial plan"];
 
 const isValidCommitMessage = (message: string, availableTypes = DEFAULT_COMMIT_TYPES): boolean => {
     // Exceptions.
@@ -44,7 +39,7 @@ const isValidCommitMessage = (message: string, availableTypes = DEFAULT_COMMIT_T
         .replace(/\s/g, "") // Remove all whitespace
         .replace(/\!/g, "") // Remove bang for notify breaking change
         .replace(/()/g, "") // Remove all whitespace
-        .replace(/[^a-z]/g, ""); // Only leave [a-z] characters.
+        .replace(/[^a-z0-9]/g, ""); // Only leave [a-z0-9] characters.
 
     return availableTypes.includes(possiblyValidCommitType);
 };
