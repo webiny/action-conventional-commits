@@ -31,8 +31,9 @@ const extractCommits = async (context, core): Promise<Commit[]> => {
                 return body.map((item) => item.commit);
             }
             return [];
-        } catch {
-            return [];
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            throw new Error(`Failed to fetch pull request commits: ${message}`);
         }
     }
 
